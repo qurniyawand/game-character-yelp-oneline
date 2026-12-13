@@ -15,6 +15,16 @@ const review = {
 
 const line = [review.stars, review.grievances, review.verdict].join(" ");
 
+// The gate requires 1-199 characters on a single line; fail loudly
+// instead of writing an entry the competition would reject.
+const charCount = [...line].length;
+if (charCount < 1 || charCount > 199) {
+  throw new Error(`review must be 1-199 characters, got ${charCount}`);
+}
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("review must be a single line");
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line, "utf8");
